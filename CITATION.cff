@@ -21,6 +21,10 @@ authors:
     affiliation: "RWTH Aachen University, I. Institute of Physics (IA)"
 license: GPL-3.0-or-later
 repository-code: "https://github.com/jankoettgen/lime_apt"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25579114"
+    description: "All versions"
 keywords:
   - atom probe tomography
   - multiple events

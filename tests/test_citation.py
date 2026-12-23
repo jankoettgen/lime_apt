@@ -19,6 +19,7 @@ yaml = pytest.importorskip("yaml")
 
 ROOT = Path(__file__).resolve().parents[1]
 CFF = ROOT / "CITATION.cff"
+CONCEPT_DOI = "10.5281/zenodo.25579114"
 PROJECT = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
 
 
@@ -45,7 +46,17 @@ def test_the_citation_file_has_the_required_fields():
     assert data["type"] == "software"
     assert data["license"] == "GPL-3.0-or-later" == PROJECT["license"]["text"]
     assert data["repository-code"] == "https://github.com/jankoettgen/lime_apt"
-    assert "doi" not in data  # with the first archived release (Zenodo)
+    assert "doi" not in data  # a version's own DOI exists only after its release
+
+
+def test_the_identifier_is_the_doi_of_all_versions():
+    """The concept DOI of Zenodo, the same for every release, and the one the README's badge and
+    "Citing LIME" give."""
+    assert _citation()["identifiers"] == [{"type": "doi", "value": CONCEPT_DOI, "description": "All versions"}]
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert f"(https://zenodo.org/badge/DOI/{CONCEPT_DOI}.svg)](https://doi.org/{CONCEPT_DOI})" in readme
+    citing = readme.split("\n## Citing LIME\n")[1].split("\n## ")[0]
+    assert f"(https://doi.org/{CONCEPT_DOI})" in citing
 
 
 def test_the_authors_are_those_of_the_project_with_orcid_and_affiliation():

@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **DOI (Refs #146).** LIME's releases are archived on Zenodo. The README has the DOI badge, and
+  "Citing LIME" and `CITATION.cff` (`identifiers`) give the DOI of all versions, 10.5281/zenodo.25579114.
+
 ## [1.0.0] - 2026-12-23
 
 The first public release of LIME.

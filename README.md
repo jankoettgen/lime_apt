@@ -2,6 +2,8 @@
 
 <img src="src/lime_apt/app/resources/logo.png" alt="LIME logo" width="200">
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25579114.svg)](https://doi.org/10.5281/zenodo.25579114)
+
 LIME — "Lime Investigates Multiple Events" — is a Python toolkit for
 multiple-event analysis of atom probe tomography data from `.epos` files:
 multiplicity statistics (with a correction for finite detection
@@ -240,10 +242,13 @@ your datasets or their results.
 ## Citing LIME
 
 If you use LIME in your work, please cite the software with the metadata in
-[CITATION.cff](CITATION.cff) (on GitHub: "Cite this repository"), with the version you used. The
-methods behind the multiple-event analysis are described in J. Köttgen et al., *Advanced Science*
-(2026), [doi:10.1002/advs.202600082](https://doi.org/10.1002/advs.202600082); cite that article
-for the methods, and the software for the program that computed your results.
+[CITATION.cff](CITATION.cff) (on GitHub: "Cite this repository"). The DOI
+[10.5281/zenodo.25579114](https://doi.org/10.5281/zenodo.25579114) stands for LIME in general, all
+versions. For the version you used, cite that version's own DOI, given on its Zenodo page (1.0.0:
+[10.5281/zenodo.25579115](https://doi.org/10.5281/zenodo.25579115)). The methods behind the multiple-event
+analysis are described in J. Köttgen et al., *Advanced Science* (2026),
+[doi:10.1002/advs.202600082](https://doi.org/10.1002/advs.202600082); cite that article for the
+methods, and the software for the program that computed your results.
 
 ## License
 
