@@ -1,0 +1,141 @@
+# ---------------------------------------------------------------
+# APT measurement data: kept on the lab server, not in the repository
+# ---------------------------------------------------------------
+*.epos
+*.EPOS
+*.pos
+*.POS
+*.ato
+*.ATO
+*.apt
+*.APT
+*.rrng
+*.RRNG
+*.rng
+*.RNG
+*.epos.gz
+*.h5
+*.hdf5
+*.parquet
+*.zarr/
+
+data/
+datasets/
+raw/
+
+# ---------------------------------------------------------------
+# The legacy MATLAB application
+# EPOSA takes code from AtomProbeLab and is therefore under the
+# GPL-3.0-or-later as well. It is not part of this repository:
+# kept locally only, for reference.
+# ---------------------------------------------------------------
+*.mlapp
+*.mlappinstall
+*.mlpkginstall
+*.mat
+*.mex*
+legacy/
+eposa/
+
+# ---------------------------------------------------------------
+# Reference outputs (from MATLAB and others) are tracked: they
+# are small and tests run against them.
+# ---------------------------------------------------------------
+!tests/reference/**/*.csv
+!tests/reference/**/*.json
+!tests/reference/**/*.npz
+
+# ---------------------------------------------------------------
+# Local configuration with server paths
+# ---------------------------------------------------------------
+config.local.toml
+config.local.yaml
+.env
+
+# ---------------------------------------------------------------
+# Generated figures and evaluations
+# ---------------------------------------------------------------
+output/
+outputs/
+figures/
+*.png
+*.pdf
+*.svg
+*.eps
+*.tif
+*.tiff
+*.zip
+!docs/**/*.png
+!docs/**/*.svg
+!src/lime_apt/app/resources/*.png
+!src/lime_apt/app/icons/tabs/*.svg
+
+# ---------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+
+# Test / Coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+.benchmarks/
+
+# Typing / Linting
+.mypy_cache/
+.dmypy.json
+.ruff_cache/
+.pytype/
+
+# Jupyter / marimo
+.ipynb_checkpoints/
+*-checkpoint.ipynb
+__marimo__/
+
+# ---------------------------------------------------------------
+# Editors and operating system
+# ---------------------------------------------------------------
+.vscode/
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

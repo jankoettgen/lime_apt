@@ -1,0 +1,70 @@
+{
+ "view": "InterfaceView",
+ "plot": "3D image",
+ "state": "default",
+ "export format": 2,
+ "picture": {
+  "sections": [
+   "LIME",
+   "Plot",
+   "Dataset",
+   "Range file",
+   "Parameters",
+   "Export"
+  ],
+  "LIME": [
+   "version",
+   "commit",
+   "export format",
+   "exported"
+  ],
+  "Dataset": [
+   "name",
+   "size [bytes]",
+   "modified",
+   "ions"
+  ],
+  "Range file": [
+   "name",
+   "SHA-256"
+  ],
+  "Parameters": [
+   "Mode",
+   "Field",
+   "Target species",
+   "Voxel size [nm]",
+   "Minimum occupancy [ions]",
+   "Smooth",
+   "Smoothing sigma [nm]",
+   "Threshold",
+   "Margin to surface [nm]",
+   "Opacity [%]",
+   "Color scale",
+   "Fix range to 0–1",
+   "Interpolation [%]",
+   "Show axes",
+   "Grid",
+   "Restrict to region",
+   "Profile",
+   "Proxigram quantity",
+   "Proxigram bin width [nm]",
+   "Maximum distance [nm]",
+   "Minimum ions per bin",
+   "fitted plane"
+  ],
+  "Export": [
+   "format",
+   "width [mm]",
+   "height [mm]",
+   "occupied width [mm]",
+   "occupied height [mm]",
+   "line width [pt]",
+   "font size [pt]",
+   "font",
+   "style",
+   "resolution [dpi]",
+   "metadata file",
+   "3D image resolution [dpi]"
+  ]
+ }
+}

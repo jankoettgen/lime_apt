@@ -1,0 +1,61 @@
+# Tests (issue #146): ruff and the test suite, without measured data -- the tests on measured
+# datasets are not in the public repository, and APT_TEST_DATA is not set. The slow tests are left out.
+#
+# On push and pull request only in the public repository; in another one (the development repository,
+# a fork) only when started by hand ("Run workflow"), so that the same file lies in both.
+#
+# The runner has no display and no graphics card. Qt's offscreen platform has no OpenGL ("QOpenGLWidget
+# is not supported on this platform"), and its screen is 800 x 800, smaller than the windows the GUI
+# tests build. So the tests run on Qt's xcb platform under a virtual X server of 1920 x 1080
+# (xvfb-run), with Mesa's software OpenGL (llvmpipe, LIBGL_ALWAYS_SOFTWARE=1).
+#
+# Python: .python-version names the minor version only (3.14), and the runner's own Python is an
+# older patch version than the development machine's. UV_PYTHON pins the patch version the
+# development machine runs, which uv installs, so that a difference between patch versions (the
+# garbage collector's, test_gc_main_thread) does not fail in one place only. Raise it with the
+# development machine's Python.
+#
+# Actions as in installer.yml (setup-uv names a full version, it has no moving major tag).
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    if: github.event_name == 'workflow_dispatch' || github.repository == 'jankoettgen/lime_apt'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      QT_QPA_PLATFORM: xcb
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      UV_PYTHON: "3.14.7"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.1
+
+      # The virtual X server; Qt 6's xcb platform plugin and the xcb libraries it loads; EGL/GL with
+      # Mesa's drivers (libglx-mesa0: the GLX vendor library the software renderer is reached through);
+      # xkbcommon, fontconfig, D-Bus.
+      - name: System libraries for Qt
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 libxkbcommon-x11-0 libxkbcommon0 libgl1 libglx-mesa0 libgl1-mesa-dri libegl1 libfontconfig1 libdbus-1-3
+
+      - name: Python
+        run: uv python install 3.14.7
+
+      - name: Install
+        run: uv sync --locked --extra gui
+
+      - name: Ruff
+        run: uv run python -m ruff check .
+
+      - name: Tests
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" uv run python -m pytest -m "not slow" -rs

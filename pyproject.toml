@@ -1,0 +1,81 @@
+[project]
+name = "lime-apt"
+version = "1.0.0"
+description = "LIME (Lime Investigates Multiple Events) — Python toolkit for multi-hit analysis of atom probe tomography data"
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "Jan Köttgen" }, { name = "Jens Keutgen" }]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "fast-histogram",
+    "matplotlib>=3.11.1",
+    "scipy>=1.17.1",
+]
+
+[project.optional-dependencies]
+gui = [
+    "PySide6",
+    "pyopengl>=3.1.10",
+    "pyqtgraph",
+]
+
+[project.scripts]
+lime-apt-gui = "lime_apt.app.main:main"
+
+[dependency-groups]
+dev = [
+    "pytest",
+    # Reads CITATION.cff in tests/test_citation.py (issue #146); not part of the program.
+    "pyyaml>=6.0.5",
+    "ruff",
+    { include-group = "docs" },
+]
+# Builds the user guide's HTML page from docs/user_guide.md (packaging/build_user_guide.py, issue #118);
+# only for the build and its test, not part of the program.
+docs = [
+    "latex2mathml",
+    "markdown-it-py",
+    "mdit-py-plugins",
+]
+freeze = [
+    "pyinstaller>=6.22.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+# logo.png would otherwise be dropped by hatchling's default VCS-based file
+# selection, since .gitignore excludes *.png repo-wide (generated figures);
+# `artifacts` adds it back regardless of ignore rules, for both the sdist
+# and the wheel. The same for the tab icons (*.svg is ignored repo-wide too).
+artifacts = ["src/lime_apt/app/resources/*.png", "src/lime_apt/app/icons/tabs/*.svg"]
+# studies/ holds one-off measurement scripts and reports that need local data; they are in the
+# repository but not part of the distribution. "/studies/**" too: hatchling applies the
+# .gitignore rules after this one, and an exception there ("!studies/...") would otherwise bring
+# its files back into the sdist.
+exclude = ["/studies", "/studies/**"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lime_apt"]
+
+[tool.hatch.build.targets.wheel.force-include]
+# The user guide (issue #118): Help -> User guide opens lime_apt/user_guide/index.html of an
+# installed package, docs/user_guide/index.html of a checkout (`lime_apt.app._user_guide`).
+"docs/user_guide" = "lime_apt/user_guide"
+
+[tool.pytest.ini_options]
+# Only the test suite; studies/ holds one-off measurement scripts that need
+# local data and are not tests.
+testpaths = ["tests"]
+# A test running longer than this dumps the traceback of every thread (it is not stopped), so
+# a stall -- seen once in a test that shows the whole MainWindow, a window shown from a test can wait on a blocking dialog or the GL driver -- leaves
+# a trace of where it stands. The slowest single test takes about 19 s (pytest --durations, full run
+# of 2026-11-15: test_saxey_parallel.py, test_count_mixes_yields_the_pairs_of_the_old_walk...).
+faulthandler_timeout = 60
+# Tests against full local datasets that take far longer than the rest; deselected by default,
+# run them with `-m slow`.
+markers = ["slow: needs a full local dataset and takes tens of seconds (run with -m slow)"]
+addopts = "-m 'not slow'"

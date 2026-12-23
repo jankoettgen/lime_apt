@@ -1,0 +1,87 @@
+{
+ "view": "MetaAnalysisView",
+ "table title": "Fit parameters",
+ "state": "default",
+ "export format": 2,
+ "table": {
+  "sections": [
+   "LIME",
+   "Table",
+   "Dataset",
+   "Range file",
+   "Parameters",
+   "Data"
+  ],
+  "LIME": [
+   "version",
+   "commit",
+   "export format",
+   "exported"
+  ],
+  "Table": [
+   "title",
+   "view"
+  ],
+  "Dataset": [],
+  "Range file": [],
+  "Parameters": [
+   "Pairs",
+   "Isotopes",
+   "Peaks",
+   "Pixel size [nm]",
+   "Projection of the local values",
+   "Minimum occupancy, field [ions of both charge states]",
+   "Minimum occupancy, PME [ions]",
+   "Minimum occupancy, PMI [ranged ions]",
+   "Minimum occupancy, atom fraction [ranged ions]",
+   "x",
+   "y",
+   "Error bars",
+   "Error bar caps",
+   "Local points",
+   "Local point color",
+   "Color by",
+   "Legend",
+   "Color scale",
+   "Fits",
+   "Fits also to local points",
+   "Weighted",
+   "Measurements",
+   "Detection efficiencies",
+   "Fit 1"
+  ],
+  "Data": [
+   "format",
+   "rows",
+   "content",
+   "comment lines"
+  ],
+  "columns": [
+   "Data",
+   "Series",
+   "Fit",
+   "Points",
+   "Weighted",
+   "Through points",
+   "p0 [%]",
+   "p0 error [%]",
+   "p1 [%/(V/nm)]",
+   "p1 error [%/(V/nm)]",
+   "p2 [%/(V/nm)²]",
+   "p2 error [%/(V/nm)²]",
+   "p3 [%/(V/nm)³]",
+   "p3 error [%/(V/nm)³]",
+   "R2",
+   "Adjusted R2",
+   "Reduced chi2",
+   "q",
+   "Curvature",
+   "Center x [V/nm]",
+   "Slope at center [%/(V/nm)]",
+   "Slope at center error [%/(V/nm)]",
+   "Curvature at center [%/(V/nm)²]",
+   "Curvature at center error [%/(V/nm)²]",
+   "Note"
+  ]
+ }
+}

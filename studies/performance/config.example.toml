@@ -1,0 +1,43 @@
+# Configuration of the performance study (#68). Copy to config.local.toml (ignored by git) and set
+# the paths; or point the environment variable LIME_PERFORMANCE_CONFIG at another file.
+# The values below are those of the original study.
+
+# Every script writes its measurements (JSON, monitor samples) here, one subdirectory per dataset.
+output_dir = "C:/path/to/performance_output"
+
+[measure]
+# Sampling interval of the external monitor process (memory, CPU time of the measured process), ms.
+monitor_interval_ms = 20
+# Repetitions of every measurement: with the default settings, and with each variation.
+repeats_default = 3
+repeats_variation = 3
+
+# Settings: the views' defaults, and the ones typically changed.
+[interface]
+bin_size = [2.0, 1.0, 4.0]          # first = default
+sigma = [8.0, 0.0, 4.0, 16.0]       # 0 = smoothing off; first = default
+threshold = [0.75, 0.5, 0.9]        # first = default
+min_counts = 30
+proxigram_bin_width = 0.5
+proxigram_max_distance = 20.0
+
+[succession]
+permutations = [3, 2, 5, 10]        # first = default
+min_singles = 5000
+
+[pme_volume]
+bin_size = [1.0, 2.0]               # first = default
+min_counts = 3
+axis = 2
+
+[[datasets]]
+key = "small"
+label = "dataset of 1.4 million ions"
+epos = "C:/path/to/small.epos"
+rrng = "C:/path/to/small.rrng"
+
+[[datasets]]
+key = "large"
+label = "dataset of 122 million ions"
+epos = "C:/path/to/large.epos"
+rrng = "C:/path/to/large.rrng"

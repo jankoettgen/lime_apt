@@ -1,0 +1,73 @@
+{
+ "view": "MassSpectrumView",
+ "plot": "Mass spectrum",
+ "state": "tof",
+ "export format": 2,
+ "picture": {
+  "sections": [
+   "LIME",
+   "Plot",
+   "Dataset",
+   "Range file",
+   "Parameters",
+   "Export"
+  ],
+  "LIME": [
+   "version",
+   "commit",
+   "export format",
+   "exported"
+  ],
+  "Dataset": [
+   "name",
+   "size [bytes]",
+   "modified",
+   "ions"
+  ],
+  "Range file": [
+   "name",
+   "SHA-256"
+  ],
+  "Parameters": [
+   "x-axis",
+   "Bin width [ns]",
+   "Logarithmic y-axis",
+   "ions",
+   "colored areas"
+  ],
+  "Export": [
+   "format",
+   "width [mm]",
+   "height [mm]",
+   "line width [pt]",
+   "font size [pt]",
+   "font",
+   "style",
+   "resolution [dpi]",
+   "metadata file"
+  ]
+ },
+ "data": {
+  "sections": [
+   "LIME",
+   "Plot",
+   "Dataset",
+   "Range file",
+   "Parameters",
+   "Data"
+  ],
+  "Data": [
+   "format",
+   "rows",
+   "x",
+   "y",
+   "content",
+   "comment lines"
+  ],
+  "columns": [
+   "x_low [ns]",
+   "x_high [ns]",
+   "y [ions]"
+  ]
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "view": "SuccessionView",
+ "plot": "Successor matrix",
+ "state": "default",
+ "export format": 2,
+ "picture": {
+  "sections": [
+   "LIME",
+   "Plot",
+   "Dataset",
+   "Range file",
+   "Parameters",
+   "Export"
+  ],
+  "LIME": [
+   "version",
+   "commit",
+   "export format",
+   "exported"
+  ],
+  "Dataset": [
+   "name",
+   "size [bytes]",
+   "modified",
+   "ions"
+  ],
+  "Range file": [
+   "name",
+   "SHA-256"
+  ],
+  "Parameters": [
+   "Quantity",
+   "Show",
+   "Direction difference (A → B) − (B → A)",
+   "Minimum single events",
+   "Permutations",
+   "All events (slow)",
+   "minimum pairs per cell",
+   "window [events]",
+   "block [events]",
+   "partner window [events]",
+   "bootstrap samples",
+   "seed"
+  ],
+  "Export": [
+   "format",
+   "width [mm]",
+   "height [mm]",
+   "occupied width [mm]",
+   "occupied height [mm]",
+   "line width [pt]",
+   "font size [pt]",
+   "font",
+   "style",
+   "resolution [dpi]",
+   "metadata file"
+  ]
+ },
+ "data": {
+  "sections": [
+   "LIME",
+   "Plot",
+   "Dataset",
+   "Range file",
+   "Parameters",
+   "Data"
+  ],
+  "Data": [
+   "format",
+   "rows",
+   "x",
+   "y",
+   "value",
+   "content",
+   "comment lines"
+  ],
+  "columns": [
+   "x_low",
+   "x_high",
+   "y_low",
+   "y_high",
+   "x_label",
+   "y_label",
+   "value"
+  ]
+ }
+}

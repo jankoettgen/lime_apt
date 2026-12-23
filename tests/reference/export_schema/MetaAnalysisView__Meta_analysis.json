@@ -1,0 +1,88 @@
+{
+ "view": "MetaAnalysisView",
+ "plot": "Meta analysis",
+ "state": "default",
+ "export format": 2,
+ "picture": {
+  "sections": [
+   "LIME",
+   "Plot",
+   "Dataset",
+   "Range file",
+   "Parameters",
+   "Export"
+  ],
+  "LIME": [
+   "version",
+   "commit",
+   "export format",
+   "exported"
+  ],
+  "Dataset": [],
+  "Range file": [],
+  "Parameters": [
+   "Pairs",
+   "Isotopes",
+   "Peaks",
+   "Pixel size [nm]",
+   "Projection of the local values",
+   "Minimum occupancy, field [ions of both charge states]",
+   "Minimum occupancy, PME [ions]",
+   "Minimum occupancy, PMI [ranged ions]",
+   "Minimum occupancy, atom fraction [ranged ions]",
+   "x",
+   "y",
+   "Error bars",
+   "Error bar caps",
+   "Local points",
+   "Local point color",
+   "Color by",
+   "Legend",
+   "Color scale",
+   "Fits",
+   "Fits also to local points",
+   "Weighted",
+   "Measurements",
+   "Detection efficiencies",
+   "Fit 1"
+  ],
+  "Export": [
+   "format",
+   "width [mm]",
+   "height [mm]",
+   "line width [pt]",
+   "font size [pt]",
+   "font",
+   "style",
+   "resolution [dpi]",
+   "legend",
+   "metadata file"
+  ]
+ },
+ "data": {
+  "sections": [
+   "LIME",
+   "Plot",
+   "Dataset",
+   "Range file",
+   "Parameters",
+   "Data"
+  ],
+  "Data": [
+   "format",
+   "rows",
+   "x",
+   "y",
+   "content",
+   "comment lines"
+  ],
+  "columns": [
+   "series",
+   "x [V/nm]",
+   "y [%]",
+   "x error [V/nm]",
+   "y error [%]",
+   "error [%]"
+  ]
+ }
+}

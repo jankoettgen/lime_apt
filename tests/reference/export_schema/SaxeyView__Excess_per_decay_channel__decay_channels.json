@@ -1,0 +1,94 @@
+{
+ "view": "SaxeyView",
+ "plot": "Excess per decay channel",
+ "state": "decay channels",
+ "export format": 2,
+ "picture": {
+  "sections": [
+   "LIME",
+   "Plot",
+   "Dataset",
+   "Range file",
+   "Parameters",
+   "Export"
+  ],
+  "LIME": [
+   "version",
+   "commit",
+   "export format",
+   "exported"
+  ],
+  "Dataset": [
+   "name",
+   "size [bytes]",
+   "modified",
+   "ions"
+  ],
+  "Range file": [
+   "name",
+   "SHA-256"
+  ],
+  "Parameters": [
+   "FWHM/m",
+   "FWHM/m from",
+   "band [FWHM]",
+   "side bands [FWHM]",
+   "node radius [FWHM]",
+   "parent-end radius [FWHM]",
+   "peak-line veto [FWHM]",
+   "multiplicities",
+   "control window [multiple events]",
+   "control mixes",
+   "control seed",
+   "errors",
+   "FWHM/m estimate",
+   "FWHM/m estimate: peaks",
+   "pairs"
+  ],
+  "Export": [
+   "format",
+   "width [mm]",
+   "height [mm]",
+   "line width [pt]",
+   "font size [pt]",
+   "font",
+   "style",
+   "resolution [dpi]",
+   "legend",
+   "metadata file"
+  ]
+ },
+ "data": {
+  "sections": [
+   "LIME",
+   "Plot",
+   "Dataset",
+   "Range file",
+   "Parameters",
+   "Data"
+  ],
+  "Data": [
+   "format",
+   "rows",
+   "x",
+   "y",
+   "content",
+   "comment lines"
+  ],
+  "columns": [
+   "series",
+   "x",
+   "y [pairs]",
+   "channel",
+   "track error [pairs]",
+   "steps used",
+   "band [pairs]",
+   "band error [pairs]",
+   "node [pairs]",
+   "node error [pairs]",
+   "parent end [pairs]",
+   "parent end error [pairs]",
+   "rating"
+  ]
+ }
+}

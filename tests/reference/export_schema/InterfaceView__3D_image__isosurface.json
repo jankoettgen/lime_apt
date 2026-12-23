@@ -1,0 +1,87 @@
+{
+ "view": "InterfaceView",
+ "plot": "3D image",
+ "state": "isosurface",
+ "export format": 2,
+ "picture": {
+  "sections": [
+   "LIME",
+   "Plot",
+   "Dataset",
+   "Range file",
+   "Parameters",
+   "Export"
+  ],
+  "LIME": [
+   "version",
+   "commit",
+   "export format",
+   "exported"
+  ],
+  "Dataset": [
+   "name",
+   "size [bytes]",
+   "modified",
+   "ions"
+  ],
+  "Range file": [
+   "name",
+   "SHA-256"
+  ],
+  "Parameters": [
+   "Mode",
+   "Field",
+   "Target species",
+   "Voxel size [nm]",
+   "Minimum occupancy [ions]",
+   "Smooth",
+   "Smoothing sigma [nm]",
+   "Threshold",
+   "Margin to surface [nm]",
+   "Opacity [%]",
+   "Color scale",
+   "Fix range to 0–1",
+   "Interpolation [%]",
+   "Show axes",
+   "Grid",
+   "Restrict to region",
+   "Profile",
+   "Proxigram quantity",
+   "Proxigram bin width [nm]",
+   "Minimum ions per bin",
+   "Cylinder center x [nm]",
+   "Cylinder center y [nm]",
+   "Cylinder center z [nm]",
+   "Cylinder radius [nm]",
+   "Cylinder length [nm]",
+   "Axis polar angle θ [°]",
+   "Axis azimuth φ [°]",
+   "Show interface markers",
+   "Axis unit vector",
+   "Position",
+   "Interface crossings [nm]",
+   "Features",
+   "Minimum feature size [voxels]",
+   "Leave out ions at cut edges",
+   "One curve per feature",
+   "Show PME volume",
+   "Show direction",
+   "selected features",
+   "features"
+  ],
+  "Export": [
+   "format",
+   "width [mm]",
+   "height [mm]",
+   "occupied width [mm]",
+   "occupied height [mm]",
+   "line width [pt]",
+   "font size [pt]",
+   "font",
+   "style",
+   "resolution [dpi]",
+   "metadata file",
+   "3D image resolution [dpi]"
+  ]
+ }
+}

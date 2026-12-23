@@ -1,0 +1,45 @@
+# Configuration of the isosurface study (#109). Copy to config.local.toml (ignored by git) and set
+# the paths; or point the environment variable LIME_ISO109_CONFIG at another file.
+
+# Tables, arrays and timings go here, one subdirectory per dataset key.
+output_dir = "C:/path/to/issue109_output"
+# The figures of the report.
+figure_dir = "C:/path/to/report_figures"
+
+[analysis]
+# The interface view's defaults: voxel size (nm), minimum occupancy, proxigram bins.
+bin_size = 2.0
+min_counts = 30
+proxigram_bin_width = 0.5
+proxigram_max_distance = 20.0
+# Smoothing widths compared (nm; 0 = none). The view's default is 8 nm.
+sigmas = [0.0, 2.0, 4.0, 8.0]
+# Smallest feature kept, in voxels.
+min_voxels = 10
+# Ions per dataset whose grid distance is compared with the exact distance to the triangles.
+distance_sample = 20000
+seeds = [1, 2, 3, 4, 5]
+
+# One dataset with a clear interface (plane mode as the cross-check), one with diffuse features in
+# the PME, and the largest available one (run time and memory). `level`: PME threshold; `side`:
+# features above or below it; `roi`: optional region [[x0, x1], [y0, y1], [z0, z1]] (nm).
+[[datasets]]
+key = "interface"
+label = "dataset with a grain boundary"
+epos = "C:/path/to/interface.epos"
+level = 0.5
+side = "above"
+
+[[datasets]]
+key = "diffuse"
+label = "dataset with diffuse features"
+epos = "C:/path/to/diffuse.epos"
+level = 0.5
+side = "above"
+
+[[datasets]]
+key = "large"
+label = "largest dataset"
+epos = "C:/path/to/large.epos"
+level = 0.5
+side = "above"

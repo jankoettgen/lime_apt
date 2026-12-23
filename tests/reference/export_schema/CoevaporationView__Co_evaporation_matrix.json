@@ -1,0 +1,81 @@
+{
+ "view": "CoevaporationView",
+ "plot": "Co-evaporation matrix",
+ "state": "default",
+ "export format": 2,
+ "picture": {
+  "sections": [
+   "LIME",
+   "Plot",
+   "Dataset",
+   "Range file",
+   "Parameters",
+   "Export"
+  ],
+  "LIME": [
+   "version",
+   "commit",
+   "export format",
+   "exported"
+  ],
+  "Dataset": [
+   "name",
+   "size [bytes]",
+   "modified",
+   "ions"
+  ],
+  "Range file": [
+   "name",
+   "SHA-256"
+  ],
+  "Parameters": [
+   "Multiplicity",
+   "Matrix value",
+   "events",
+   "include unranged",
+   "minimum expected [events]",
+   "expectation"
+  ],
+  "Export": [
+   "format",
+   "width [mm]",
+   "height [mm]",
+   "occupied width [mm]",
+   "occupied height [mm]",
+   "line width [pt]",
+   "font size [pt]",
+   "font",
+   "style",
+   "resolution [dpi]",
+   "metadata file"
+  ]
+ },
+ "data": {
+  "sections": [
+   "LIME",
+   "Plot",
+   "Dataset",
+   "Range file",
+   "Parameters",
+   "Data"
+  ],
+  "Data": [
+   "format",
+   "rows",
+   "x",
+   "y",
+   "value",
+   "content",
+   "comment lines"
+  ],
+  "columns": [
+   "x_low",
+   "x_high",
+   "y_low",
+   "y_high",
+   "x_label",
+   "y_label",
+   "value"
+  ]
+ }
+}

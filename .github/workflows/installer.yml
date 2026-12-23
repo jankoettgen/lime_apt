@@ -1,0 +1,105 @@
+# Windows installer (issue #60): freezes LIME with PyInstaller, runs the frozen program's
+# self-test and builds LIME-<version>-setup.exe with Inno Setup (packaging/build.ps1).
+# A tag v* attaches the setup to the release of that tag (a draft one is created if there is
+# none yet, so nothing is published without a person), and beside it the source code of the tag as
+# lime-apt-<version>-source.zip (`git archive`; GPL-3.0: the corresponding source with the program,
+# issue #128); a manual run keeps the setup as an artifact.
+# Actions on their current major versions, all running on Node 24 (checked 2026-12-02: checkout v7,
+# setup-uv v10, upload-artifact v7; none of their breaking changes concerns the inputs used here).
+# setup-uv has no moving major tag since v8 (`@v10` does not resolve), so it names a full version:
+# the newest one, checked with `git ls-remote --tags https://github.com/astral-sh/setup-uv`.
+# Releases are built only in the public repository (issue #146): its files are all public, so the
+# source archive is too. In another repository (the development one, a fork) a tag builds nothing;
+# a manual run still makes the setup an artifact.
+name: Windows installer
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  installer:
+    if: github.event_name == 'workflow_dispatch' || github.repository == 'jankoettgen/lime_apt'
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.1
+
+      - name: Install Inno Setup
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup --no-progress -y
+            if ($LASTEXITCODE -ne 0) { throw "choco install innosetup failed ($LASTEXITCODE)" }
+          }
+
+      - name: The tag matches the version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          $version = uv run --no-project python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])"
+          if ("v$version" -ne "${{ github.ref_name }}") { throw "Tag ${{ github.ref_name }} but pyproject.toml has version $version" }
+
+      # build.ps1 runs packaging/check_dist.py right after the freeze and before the self-test and
+      # the setup: dist\LIME must hold licenses\ and THIRD_PARTY_LICENSES.txt and none of
+      # msvcr*.dll, ucrtbase.dll, api-ms-win-*.dll, freeglut*, gle*.dll, and the repository root
+      # LICENSE and NOTICE.txt (which lime.iss installs); any deviation fails the job.
+      - name: Build, check the folder, self-test, setup
+        id: build
+        env:
+          # The runner has no graphics card, and Windows' own OpenGL 1.1 is too old for Qt; with
+          # Qt's software OpenGL (opengl32sw.dll) Qt's own widgets work. The 3D views do not: they
+          # draw through PyOpenGL, which always calls Windows' opengl32.dll, where Qt's context is
+          # not current. So the self-test skips them here (-AllowNoGl, "3D views skipped: no
+          # OpenGL ≥ 2" in the log and the job summary); a local build.ps1 -SelfTest requires them.
+          QT_OPENGL: software
+        run: ./packaging/build.ps1 -SelfTest -AllowNoGl -Setup
+
+      - name: Log of the self-test
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: self-test-log
+          path: ~/AppData/Local/lime-apt/lime-apt/logs/
+          if-no-files-found: ignore
+
+      - name: Setup as artifact (manual run)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
+        with:
+          name: LIME-${{ steps.build.outputs.version }}-setup
+          path: ${{ steps.build.outputs.setup }}
+          if-no-files-found: error
+
+      # The source code of exactly the commit the setup was built from (the tag's), as the GPL asks
+      # for it to go with the program: every tracked file, in a folder lime-apt-<version>.
+      - name: Source code of the tag
+        id: source
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          $version = "${{ steps.build.outputs.version }}"
+          $zip = "lime-apt-$version-source.zip"
+          git archive --format=zip --prefix="lime-apt-$version/" -o $zip "${{ github.sha }}"
+          if ($LASTEXITCODE -ne 0) { throw "git archive failed ($LASTEXITCODE)" }
+          "zip=$zip" >> $env:GITHUB_OUTPUT
+
+      - name: Setup and source code to the release (tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag --draft --verify-tag --title "LIME $tag" --notes "See CHANGELOG.md."
+            if ($LASTEXITCODE -ne 0) { throw "gh release create failed ($LASTEXITCODE)" }
+          }
+          gh release upload $tag "${{ steps.build.outputs.setup }}" "${{ steps.source.outputs.zip }}" --clobber
+          if ($LASTEXITCODE -ne 0) { throw "gh release upload failed ($LASTEXITCODE)" }

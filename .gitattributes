@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+# Data tables shipped unchanged (issue #47): stored byte for byte, no line-ending conversion.
+src/lime_apt/tables/** -text

@@ -1,0 +1,77 @@
+{
+ "view": "DeadTimeView",
+ "plot": "Dead-time histogram",
+ "state": "default",
+ "export format": 2,
+ "picture": {
+  "sections": [
+   "LIME",
+   "Plot",
+   "Dataset",
+   "Range file",
+   "Parameters",
+   "Export"
+  ],
+  "LIME": [
+   "version",
+   "commit",
+   "export format",
+   "exported"
+  ],
+  "Dataset": [
+   "name",
+   "size [bytes]",
+   "modified",
+   "ions"
+  ],
+  "Range file": [
+   "name",
+   "SHA-256"
+  ],
+  "Parameters": [
+   "Multiplicity",
+   "Maximum ToF difference [ns]",
+   "Bins",
+   "Logarithmic color scale",
+   "pairs",
+   "detector coordinates"
+  ],
+  "Export": [
+   "format",
+   "width [mm]",
+   "height [mm]",
+   "line width [pt]",
+   "font size [pt]",
+   "font",
+   "style",
+   "resolution [dpi]",
+   "metadata file"
+  ]
+ },
+ "data": {
+  "sections": [
+   "LIME",
+   "Plot",
+   "Dataset",
+   "Range file",
+   "Parameters",
+   "Data"
+  ],
+  "Data": [
+   "format",
+   "rows",
+   "x",
+   "y",
+   "value",
+   "content",
+   "comment lines"
+  ],
+  "columns": [
+   "x_low [mm]",
+   "x_high [mm]",
+   "y_low [ns]",
+   "y_high [ns]",
+   "value [pairs]"
+  ]
+ }
+}

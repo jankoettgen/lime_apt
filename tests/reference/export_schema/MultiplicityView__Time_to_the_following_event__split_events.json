@@ -1,0 +1,79 @@
+{
+ "view": "MultiplicityView",
+ "plot": "Time to the following event",
+ "state": "split events",
+ "export format": 2,
+ "picture": {
+  "sections": [
+   "LIME",
+   "Plot",
+   "Dataset",
+   "Range file",
+   "Parameters",
+   "Export"
+  ],
+  "LIME": [
+   "version",
+   "commit",
+   "export format",
+   "exported"
+  ],
+  "Dataset": [
+   "name",
+   "size [bytes]",
+   "modified",
+   "ions"
+  ],
+  "Range file": [
+   "name",
+   "SHA-256"
+  ],
+  "Parameters": [
+   "Window [ns]",
+   "Histogram for m before",
+   "classes",
+   "control mixes",
+   "control seed",
+   "blocks",
+   "histogram range [ns]",
+   "bin width [ns]",
+   "late ions"
+  ],
+  "Export": [
+   "format",
+   "width [mm]",
+   "height [mm]",
+   "line width [pt]",
+   "font size [pt]",
+   "font",
+   "style",
+   "resolution [dpi]",
+   "legend",
+   "metadata file"
+  ]
+ },
+ "data": {
+  "sections": [
+   "LIME",
+   "Plot",
+   "Dataset",
+   "Range file",
+   "Parameters",
+   "Data"
+  ],
+  "Data": [
+   "format",
+   "rows",
+   "x",
+   "y",
+   "content",
+   "comment lines"
+  ],
+  "columns": [
+   "series",
+   "x_low [ns]",
+   "x_high [ns]",
+   "y [%]"
+  ]
+ }
+}

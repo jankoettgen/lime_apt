@@ -1,0 +1,36 @@
+# Configuration of the comparison study (#114). Copy to config.local.toml (ignored by git) and set
+# the paths; or point the environment variable LIME_META114_CONFIG at another file.
+
+# Sessions, exports, tables and timings go here.
+output_dir = "C:/path/to/issue114_output"
+# The figures of the report.
+figure_dir = "C:/path/to/report_figures"
+
+[analysis]
+# The field view's pixel size of a projection map (nm); the local values are on the top view.
+pixel_size = 5.0
+# The charge state pair of the field, the same for every measurement. `isotopes` optional (default:
+# the field view's proposal, the isotopes with the fewest overlaps).
+pair = { element = "Sb", n_low = 1 }
+# Minimum occupancy per pixel: ions of both charge states (field), all ions (PME), ranged ions (PMI).
+min_counts = { field = 100, pme = 100, pmi = 100 }
+
+# A series of measurements of one material; each with its own range file. `metadata` as entered
+# by hand (laser pulse energy in pJ, ...); leave out what is not known.
+[[measurements]]
+key = "a"
+epos = "C:/path/to/a.epos"
+rrng = "C:/path/to/a.rrng"
+metadata = { label = "a" }
+
+[[measurements]]
+key = "b"
+epos = "C:/path/to/b.epos"
+rrng = "C:/path/to/b.rrng"
+metadata = { label = "b" }
+
+# The largest available dataset, for run time and memory (06_large.py).
+[large]
+epos = "C:/path/to/large.epos"
+rrng = "C:/path/to/large.rrng"
+pair = { element = "Ge", n_low = 1 }

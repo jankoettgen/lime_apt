@@ -1,0 +1,79 @@
+{
+ "view": "PairCorrelationView",
+ "plot": "Pair correlation",
+ "state": "default",
+ "export format": 2,
+ "picture": {
+  "sections": [
+   "LIME",
+   "Plot",
+   "Dataset",
+   "Range file",
+   "Parameters",
+   "Export"
+  ],
+  "LIME": [
+   "version",
+   "commit",
+   "export format",
+   "exported"
+  ],
+  "Dataset": [
+   "name",
+   "size [bytes]",
+   "modified",
+   "ions"
+  ],
+  "Range file": [
+   "name",
+   "SHA-256"
+  ],
+  "Parameters": [
+   "Mode",
+   "Window [multiple events]",
+   "Bin width [mm]",
+   "Multiplicity",
+   "y-axis from",
+   "y-axis to",
+   "Logarithmic y-axis",
+   "control",
+   "control mixes",
+   "control seed",
+   "detector coordinates"
+  ],
+  "Export": [
+   "format",
+   "width [mm]",
+   "height [mm]",
+   "line width [pt]",
+   "font size [pt]",
+   "font",
+   "style",
+   "resolution [dpi]",
+   "metadata file"
+  ]
+ },
+ "data": {
+  "sections": [
+   "LIME",
+   "Plot",
+   "Dataset",
+   "Range file",
+   "Parameters",
+   "Data"
+  ],
+  "Data": [
+   "format",
+   "rows",
+   "x",
+   "y",
+   "content",
+   "comment lines"
+  ],
+  "columns": [
+   "x [mm]",
+   "y",
+   "error"
+  ]
+ }
+}

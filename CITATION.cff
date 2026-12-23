@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use LIME in your work, please cite it with the metadata below."
+title: "LIME"
+abstract: >-
+  LIME (Lime Investigates Multiple Events) is a program for the analysis of
+  multiple events in atom probe tomography data from .epos files: multiplicity
+  statistics with a correction for finite detection efficiency, composition
+  and co-evaporation, Saxey and other correlation histograms with dissociation
+  analysis, pair correlation, the electric field from charge state ratios,
+  succession of events, a 3D PME volume and interface analysis, with a
+  graphical interface.
+type: software
+authors:
+  - given-names: "Jan"
+    family-names: "Köttgen"
+    orcid: "https://orcid.org/0009-0000-9970-5155"
+    affiliation: "RWTH Aachen University, I. Institute of Physics (IA)"
+  - given-names: "Jens"
+    family-names: "Keutgen"
+    orcid: "https://orcid.org/0000-0001-7136-6905"
+    affiliation: "RWTH Aachen University, I. Institute of Physics (IA)"
+license: GPL-3.0-or-later
+repository-code: "https://github.com/jankoettgen/lime_apt"
+keywords:
+  - atom probe tomography
+  - multiple events
+  - multiplicity
+  - correlation histogram
+version: "1.0.0"
+date-released: "2026-12-23"
+references:
+  - type: article
+    title: "Understanding and Designing Phase Change Materials: Insights From Atom Probe Tomography"
+    authors:
+      - given-names: "Jan"
+        family-names: "Köttgen"
+        orcid: "https://orcid.org/0009-0000-9970-5155"
+      - given-names: "Nils"
+        name-particle: "von den"
+        family-names: "Driesch"
+        orcid: "https://orcid.org/0000-0003-0169-6110"
+      - given-names: "Alexander"
+        family-names: "Pawlis"
+        orcid: "https://orcid.org/0000-0002-3394-0707"
+      - given-names: "Matthias"
+        family-names: "Wuttig"
+        orcid: "https://orcid.org/0000-0003-1498-1025"
+    journal: "Advanced Science"
+    volume: 13
+    issue: "65"
+    year: 2026
+    date-published: "2026-09-30"
+    doi: "10.1002/advs.202600082"
